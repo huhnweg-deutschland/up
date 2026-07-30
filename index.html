@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Altersbestätigung</title>
+  <style>
+    :root{--graphite:#23272b;--graphite-deep:#15181b;--milk:#f3f0e8;--paper:rgba(244,241,233,.88);--paper-strong:rgba(250,248,242,.96);--gold:#c8a75a;--gold-dark:#8f7437;--muted:rgba(35,39,43,.62);--line:rgba(35,39,43,.14)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%}body{min-width:280px;overflow-x:hidden;font-family:Arial,Helvetica,sans-serif;color:var(--graphite);background:#25292d}button{font:inherit}
+    .stage{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;isolation:isolate;padding:20px}
+    .background{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(9,11,13,.04),rgba(9,11,13,.30)),url("___1693_0.png") center/cover no-repeat}
+    .background::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 0 33%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.48) 100%)}
+    .shell{width:min(92vw,680px);position:relative;filter:drop-shadow(0 32px 90px rgba(0,0,0,.46))}
+    .card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.66);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 30%),var(--paper);backdrop-filter:blur(16px) saturate(.95);-webkit-backdrop-filter:blur(16px) saturate(.95);box-shadow:0 0 0 7px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.90),0 28px 76px rgba(0,0,0,.28)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px 17px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2px solid var(--graphite);position:relative;background:var(--paper-strong)}
+    .mark::before,.mark::after{content:"";position:absolute;left:50%;top:50%;background:var(--gold);transform:translate(-50%,-50%)}.mark::before{width:14px;height:2px}.mark::after{width:2px;height:14px}
+    .brand-copy small{display:block;margin-bottom:4px;color:rgba(35,39,43,.48);font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.brand-copy strong{display:block;font-size:15px;font-weight:1000;letter-spacing:.02em;text-transform:uppercase}
+    .status{font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:rgba(35,39,43,.42);white-space:nowrap}
+    .content{padding:34px 30px 28px;text-align:left}.indicator-wrap{display:flex;justify-content:flex-start;margin-bottom:24px}
+    .indicator{width:84px;height:84px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--graphite);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.90),rgba(255,255,255,.22) 34%,transparent 35%),var(--paper-strong);color:var(--graphite);font-size:27px;font-weight:1000;box-shadow:0 0 0 8px rgba(200,167,90,.12),0 12px 24px rgba(0,0,0,.12)}
+    .eyebrow{margin-bottom:10px;color:var(--gold-dark);font-size:10px;font-weight:1000;letter-spacing:.18em;text-transform:uppercase}
+    h1{margin:0;max-width:560px;font-size:clamp(42px,7vw,68px);line-height:.94;letter-spacing:-.055em;font-weight:1000;text-transform:uppercase;text-wrap:balance}h1 span{display:block;color:var(--gold-dark)}
+    .copy{margin:16px 0 0;max-width:520px;color:var(--muted);font-size:clamp(16px,2.2vw,20px);line-height:1.48;font-weight:700}.rule{height:1px;margin:26px 0 20px;background:linear-gradient(90deg,var(--line),transparent)}
+    .confirm{width:100%;min-height:64px;border:1px solid var(--graphite-deep);border-radius:4px;cursor:pointer;color:var(--milk);background:linear-gradient(180deg,#34393e,var(--graphite) 58%,#171a1d);box-shadow:0 6px 0 #0e1012,0 16px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12);font-size:17px;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+    .confirm:hover{transform:translateY(-2px);background:linear-gradient(180deg,#d6b96d,var(--gold) 58%,#a78942);color:var(--graphite-deep);box-shadow:0 8px 0 var(--gold-dark),0 20px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.30)}
+    .confirm:active{transform:translateY(5px);box-shadow:0 2px 0 #0e1012,0 8px 14px rgba(0,0,0,.18)}.note{margin-top:12px;color:rgba(35,39,43,.42);font-size:11px;font-weight:700}
+    .flagline{display:grid;grid-template-columns:repeat(3,1fr);height:5px}.flagline span:nth-child(1){background:#17191c}.flagline span:nth-child(2){background:#a82020}.flagline span:nth-child(3){background:#d5ad42}
+    @media(max-width:620px){.stage{padding:14px}.shell{width:min(94vw,440px)}.card{border-radius:7px}.topbar{padding:16px 17px 14px}.status{display:none}.content{padding:25px 18px 21px}.indicator{width:70px;height:70px;font-size:23px}.indicator-wrap{margin-bottom:19px}h1{font-size:clamp(33px,10vw,48px)}.copy{font-size:15px}.confirm{min-height:58px;font-size:15px}}
+    @media(prefers-reduced-motion:reduce){.confirm{transition:none}}
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="background" aria-hidden="true"></div>
+    <section class="shell" aria-label="Altersbestätigung">
+      <div class="card">
+        <header class="topbar">
+          <div class="brand"><div class="mark" aria-hidden="true"></div><div class="brand-copy"><small>Deutschland</small><strong>Altersbestätigung</strong></div></div>
+          <div class="status">Zugang DE-18</div>
+        </header>
+        <div class="content">
+          <div class="indicator-wrap"><div class="indicator" aria-hidden="true">18+</div></div>
+          <div class="eyebrow">Kurze Bestätigung erforderlich</div>
+          <h1>Bitte Alter <span>bestätigen</span></h1>
+          <p class="copy">Bitte bestätigen Sie, dass Sie mindestens 18 Jahre alt sind, um fortzufahren.</p>
+          <div class="rule" aria-hidden="true"></div>
+          <button class="confirm" id="confirmAgeDE" type="button">Weiter</button>
+          <div class="note">Zugang nur für volljährige Besucher.</div>
+        </div>
+        <div class="flagline" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const DESTINATION = "https://cluckway.online";
+      const button = document.getElementById("confirmAgeDE");
+      function buildRedirectUrl(){
+        const target = new URL(DESTINATION);
+        const params = new URLSearchParams(window.location.search);
+        params.forEach((value,key)=>target.searchParams.set(key,value));
+        return target.toString();
+      }
+      button.addEventListener("click",()=>window.location.assign(buildRedirectUrl()));
+    })();
+  </script>
+</body>
+</html>
